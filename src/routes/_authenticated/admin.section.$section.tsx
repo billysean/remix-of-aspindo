@@ -1,8 +1,10 @@
+import { metaTags } from "@/lib/product-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { sectionBySlug } from "@/lib/admin-tables";
 import { SectionEditor } from "@/components/admin/section-editor";
 
 export const Route = createFileRoute("/_authenticated/admin/section/$section")({
+  head: () => ({ meta: [...metaTags({ title: "Edit section — Aspindo Content Manager", description: "Manage edit section for the Aspindo Mutual Group website." }), { name: "robots", content: "noindex" }] }),
   component: SectionPage,
 });
 

@@ -1,3 +1,5 @@
+import { metaTags } from "@/lib/product-meta";
+import { mediaUrl } from "@/lib/database";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -11,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/admin/images")({
+  head: () => ({ meta: [...metaTags({ title: "Images — Aspindo Content Manager", description: "Manage images for the Aspindo Mutual Group website." }), { name: "robots", content: "noindex" }] }),
   component: ImagesPage,
 });
 
@@ -232,7 +235,7 @@ function MediaCard({
       <CardContent className="space-y-3">
         {row.storage_path ? (
           <img
-            src={`/api/public/media/${row.key}?v=${version}`}
+            src={mediaUrl(row.key, version)}
             alt={row.alt_en ?? row.key}
             className="h-40 w-full rounded-md border bg-muted object-contain"
           />

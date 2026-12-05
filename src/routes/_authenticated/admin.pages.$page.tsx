@@ -1,3 +1,4 @@
+import { metaTags } from "@/lib/product-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { adminPageBySlug } from "@/lib/admin-pages";
 import { sectionBySlug } from "@/lib/admin-tables";
@@ -5,6 +6,7 @@ import { PageEditor } from "@/components/admin/page-editor";
 import { SectionEditor } from "@/components/admin/section-editor";
 
 export const Route = createFileRoute("/_authenticated/admin/pages/$page")({
+  head: () => ({ meta: [...metaTags({ title: "Edit page — Aspindo Content Manager", description: "Manage edit page for the Aspindo Mutual Group website." }), { name: "robots", content: "noindex" }] }),
   component: PageScreen,
 });
 

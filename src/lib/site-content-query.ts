@@ -5,4 +5,6 @@ export const siteContentQuery = queryOptions({
   queryKey: ["site-content"],
   queryFn: () => getSiteContent(),
   staleTime: 0,
+  refetchOnWindowFocus: true,
+  refetchInterval: 45 * 60 * 1000,
 });

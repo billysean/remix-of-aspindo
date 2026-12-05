@@ -138,7 +138,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
   }),
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(siteContentQuery);
+    await context.queryClient.ensureQueryData({ ...siteContentQuery, revalidateIfStale: true });
   },
   shellComponent: RootShell,
   component: RootComponent,

@@ -1,8 +1,5 @@
-import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import { supabase, rememberMediaPaths, mediaUrl } from "@/lib/database";
 import {
-  mediaUrl,
   type Award,
   type GranularAsphaltProduct,
   type GranularAsphaltSlug,
@@ -15,23 +12,7 @@ import {
 } from "@/lib/site-content";
 
 
-export const getSiteContent = createServerFn({ method: "GET" }).handler(
-  async (): Promise<SiteContent> => {
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-    const supabase = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-      global: {
-        fetch: (input, init) => {
-          const h = new Headers(init?.headers);
-          if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) {
-            h.delete("Authorization");
-          }
-          h.set("apikey", key);
-          return fetch(input, { ...init, headers: h });
-        },
-      },
-    });
-
+export const getSiteContent = async (): Promise<SiteContent> => {
     const [
       settings,
       navItems,
@@ -64,9 +45,14 @@ export const getSiteContent = createServerFn({ method: "GET" }).handler(
       supabase.from("media").select("key, storage_path"),
     ]);
 
+    for (const result of [settings, navItems, pageContent, contentItems, awardRows, productRows, paragraphRows, cardRows, cardLineRows, logoRows, gaRows, gaLineRows, gaBenefitRows, mediaRows]) {
+      if (result.error) throw new Error(result.error.message);
+    }
+
+    await rememberMediaPaths(mediaRows.data ?? []);
     const hasMedia = (key: string | null | undefined) =>
       !!key && !!mediaRows.data?.find((m) => m.key === key)?.storage_path;
-    const img = (key: string | null | undefined) => (hasMedia(key) ? mediaUrl(key) : "");
+    const img = (key: string | null | undefined) => mediaUrl(key);
 
     const setting = (k: string) => settings.data?.find((r) => r.key === k)?.value_en ?? "";
     const pc = (page: string, k: string, lang: Lang) => {
@@ -103,7 +89,7 @@ export const getSiteContent = createServerFn({ method: "GET" }).handler(
 
       const products = {} as Record<ProductSlug, ProductInfo>;
       const homeProducts: HomeProduct[] = [];
-      for (const p of productRows.data ?? []) {
+      for (const p of (productRows.data ?? []).filter((row) => row.is_published)) {
         const slug = p.slug as ProductSlug;
 
 
@@ -157,7 +143,7 @@ export const getSiteContent = createServerFn({ method: "GET" }).handler(
       }
 
       const granular = {} as Record<GranularAsphaltSlug, GranularAsphaltProduct>;
-      for (const g of gaRows.data ?? []) {
+      for (const g of (gaRows.data ?? []).filter((row) => row.is_published)) {
         const slug = g.slug as GranularAsphaltSlug;
         const lines = (kind: string) =>
           (gaLineRows.data ?? [])
@@ -298,5 +284,4 @@ export const getSiteContent = createServerFn({ method: "GET" }).handler(
       en: buildLang("en"),
       id: buildLang("id"),
     };
-  },
-);
+};

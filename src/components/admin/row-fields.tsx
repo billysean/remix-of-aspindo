@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/database";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { humanizeColumn, SYSTEM_COLUMNS } from "@/lib/admin-tables";
@@ -119,7 +120,7 @@ export function useMediaItems(): MediaItem[] {
 }
 
 export function mediaPreviewUrl(key: string, version?: number): string {
-  return `/api/public/media/${encodeURIComponent(key)}${version ? `?v=${version}` : ""}`;
+  return mediaUrl(key, version);
 }
 
 export function fileToBase64(file: File): Promise<string> {

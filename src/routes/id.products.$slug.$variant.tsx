@@ -8,7 +8,7 @@ import { metaTags, variantMeta } from "@/lib/product-meta";
 
 export const Route = createFileRoute("/id/products/$slug/$variant")({
   loader: async ({ context, params }) => {
-    const content = await context.queryClient.ensureQueryData(siteContentQuery);
+    const content = await context.queryClient.fetchQuery(siteContentQuery);
     return variantMeta(content, "id", params.variant);
   },
   head: ({ loaderData }) =>

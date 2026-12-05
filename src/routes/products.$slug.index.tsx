@@ -8,7 +8,7 @@ import { metaTags, productMeta } from "@/lib/product-meta";
 
 export const Route = createFileRoute("/products/$slug/")({
   loader: async ({ context, params }) => {
-    const content = await context.queryClient.ensureQueryData(siteContentQuery);
+    const content = await context.queryClient.fetchQuery(siteContentQuery);
     return productMeta(content, "en", params.slug);
   },
   head: ({ loaderData }) =>

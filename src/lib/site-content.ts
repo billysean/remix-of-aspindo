@@ -142,6 +142,3 @@ export interface SiteContent {
   id: LangContent;
 }
 
-export function mediaUrl(key: string | null | undefined): string {
-  return key ? `/api/public/media/${key}` : "";
-}

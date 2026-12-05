@@ -1,3 +1,4 @@
+import { metaTags } from "@/lib/product-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -17,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/admin/products/")({
+  head: () => ({ meta: [...metaTags({ title: "Products — Aspindo Content Manager", description: "Manage products for the Aspindo Mutual Group website." }), { name: "robots", content: "noindex" }] }),
   component: AdminProductList,
 });
 

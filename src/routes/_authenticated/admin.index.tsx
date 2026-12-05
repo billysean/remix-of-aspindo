@@ -1,9 +1,11 @@
+import { metaTags } from "@/lib/product-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ADMIN_GROUPS, ADMIN_SECTIONS } from "@/lib/admin-tables";
 import { ADMIN_PAGES } from "@/lib/admin-pages";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({ meta: [...metaTags({ title: "Website content — Aspindo Content Manager", description: "Manage website content for the Aspindo Mutual Group website." }), { name: "robots", content: "noindex" }] }),
   component: AdminOverview,
 });
 

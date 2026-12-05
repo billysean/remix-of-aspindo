@@ -33,7 +33,6 @@ import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_a
 import { Route as AuthenticatedAdminProductsSlugRouteImport } from './routes/_authenticated/admin.products.$slug'
 import { Route as AuthenticatedAdminSectionSectionRouteImport } from './routes/_authenticated/admin.section.$section'
 import { Route as AuthenticatedAdminVariantsVariantRouteImport } from './routes/_authenticated/admin.variants.$variant'
-import { Route as ApiPublicMediaKeyRouteImport } from './routes/api/public/media.$key'
 import { Route as IdProductsSlugIndexRouteImport } from './routes/id.products.$slug.index'
 import { Route as IdProductsSlugVariantRouteImport } from './routes/id.products.$slug.$variant'
 import { Route as AuthenticatedAdminProductsSlugIndexRouteImport } from './routes/_authenticated/admin.products.$slug.index'
@@ -164,11 +163,6 @@ const AuthenticatedAdminVariantsVariantRoute =
     path: '/variants/$variant',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const ApiPublicMediaKeyRoute = ApiPublicMediaKeyRouteImport.update({
-  id: '/api/public/media/$key',
-  path: '/api/public/media/$key',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IdProductsSlugIndexRoute = IdProductsSlugIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -215,7 +209,6 @@ export interface FileRoutesByFullPath {
   '/admin/products/$slug': typeof AuthenticatedAdminProductsSlugRouteWithChildren
   '/admin/section/$section': typeof AuthenticatedAdminSectionSectionRoute
   '/admin/variants/$variant': typeof AuthenticatedAdminVariantsVariantRoute
-  '/api/public/media/$key': typeof ApiPublicMediaKeyRoute
   '/id/products/$slug/$variant': typeof IdProductsSlugVariantRoute
   '/admin/products/': typeof AuthenticatedAdminProductsIndexRoute
   '/id/products/$slug/': typeof IdProductsSlugIndexRoute
@@ -241,7 +234,6 @@ export interface FileRoutesByTo {
   '/admin/pages/$page': typeof AuthenticatedAdminPagesPageRoute
   '/admin/section/$section': typeof AuthenticatedAdminSectionSectionRoute
   '/admin/variants/$variant': typeof AuthenticatedAdminVariantsVariantRoute
-  '/api/public/media/$key': typeof ApiPublicMediaKeyRoute
   '/id/products/$slug/$variant': typeof IdProductsSlugVariantRoute
   '/admin/products': typeof AuthenticatedAdminProductsIndexRoute
   '/id/products/$slug': typeof IdProductsSlugIndexRoute
@@ -273,7 +265,6 @@ export interface FileRoutesById {
   '/_authenticated/admin/products/$slug': typeof AuthenticatedAdminProductsSlugRouteWithChildren
   '/_authenticated/admin/section/$section': typeof AuthenticatedAdminSectionSectionRoute
   '/_authenticated/admin/variants/$variant': typeof AuthenticatedAdminVariantsVariantRoute
-  '/api/public/media/$key': typeof ApiPublicMediaKeyRoute
   '/id/products/$slug/$variant': typeof IdProductsSlugVariantRoute
   '/_authenticated/admin/products/': typeof AuthenticatedAdminProductsIndexRoute
   '/id/products/$slug/': typeof IdProductsSlugIndexRoute
@@ -305,7 +296,6 @@ export interface FileRouteTypes {
     | '/admin/products/$slug'
     | '/admin/section/$section'
     | '/admin/variants/$variant'
-    | '/api/public/media/$key'
     | '/id/products/$slug/$variant'
     | '/admin/products/'
     | '/id/products/$slug/'
@@ -331,7 +321,6 @@ export interface FileRouteTypes {
     | '/admin/pages/$page'
     | '/admin/section/$section'
     | '/admin/variants/$variant'
-    | '/api/public/media/$key'
     | '/id/products/$slug/$variant'
     | '/admin/products'
     | '/id/products/$slug'
@@ -362,7 +351,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/products/$slug'
     | '/_authenticated/admin/section/$section'
     | '/_authenticated/admin/variants/$variant'
-    | '/api/public/media/$key'
     | '/id/products/$slug/$variant'
     | '/_authenticated/admin/products/'
     | '/id/products/$slug/'
@@ -384,7 +372,6 @@ export interface RootRouteChildren {
   ProductsSlugRoute: typeof ProductsSlugRouteWithChildren
   IdIndexRoute: typeof IdIndexRoute
   IdProductsSlugRoute: typeof IdProductsSlugRouteWithChildren
-  ApiPublicMediaKeyRoute: typeof ApiPublicMediaKeyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -557,13 +544,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminVariantsVariantRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/api/public/media/$key': {
-      id: '/api/public/media/$key'
-      path: '/api/public/media/$key'
-      fullPath: '/api/public/media/$key'
-      preLoaderRoute: typeof ApiPublicMediaKeyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/id/products/$slug/': {
       id: '/id/products/$slug/'
       path: '/'
@@ -693,7 +673,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsSlugRoute: ProductsSlugRouteWithChildren,
   IdIndexRoute: IdIndexRoute,
   IdProductsSlugRoute: IdProductsSlugRouteWithChildren,
-  ApiPublicMediaKeyRoute: ApiPublicMediaKeyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/database";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -32,12 +32,12 @@ function SetPasswordPage() {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
       if (session) setReady(true);
     });
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.hash.split("?")[1] ?? window.location.search);
     const tokenHash = params.get("token_hash");
     const type = params.get("type");
     if (tokenHash && (type === "invite" || type === "recovery" || type === "magiclink" || type === "signup")) {
       void supabase.auth.verifyOtp({ token_hash: tokenHash, type }).then(({ data, error }) => {
-        window.history.replaceState(null, "", window.location.pathname);
+        window.history.replaceState(null, "", `${window.location.pathname}#/set-password`);
         if (error || !data.session) setReady(false);
         else setReady(true);
       });
