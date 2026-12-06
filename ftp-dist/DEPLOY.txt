@@ -1,0 +1,1 @@
+Upload the CONTENTS of this directory to the website document root using FTP. Back up the old site first. Include assets and index.html. Existing page folders redirect to hash links. New products and variants use /#/products/slug and need no FTP reupload. No server or domain changes are needed. Use HTTPS.

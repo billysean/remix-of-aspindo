@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BkSabwWG.js";import{t}from"./id.products._slug.index-CdVi5Fxr.js";var n=e(),r=()=>(0,n.jsx)(t,{slug:``});export{r as errorComponent};

@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BkSabwWG.js";import{r as t}from"./index-C_PiKLiC.js";import{t as n}from"./id.products._slug._variant-BRLOo82A.js";var r=e();function i(){let{variant:e}=t.useParams();return(0,r.jsx)(n,{variant:e})}export{i as component};

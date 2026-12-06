@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BkSabwWG.js";import{t}from"./id.products._slug._variant-BRLOo82A.js";var n=e(),r=()=>(0,n.jsx)(t,{variant:``});export{r as notFoundComponent};

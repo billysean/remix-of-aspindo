@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BkSabwWG.js";import{i as t,n,r}from"./fade-in-CM0piDn4.js";import{t as i}from"./product-page-DGfgc3Ms.js";var a=e();function o({slug:e}){return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsx)(t,{lang:`en`}),(0,a.jsx)(`main`,{children:(0,a.jsx)(i,{lang:`en`,slug:e})}),(0,a.jsx)(r,{lang:`en`}),(0,a.jsx)(n,{})]})}export{o as t};
