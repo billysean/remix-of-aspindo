@@ -22,3 +22,5 @@ Account creation/invitations, role changes, and account deletion require privile
 ## Verification
 
 `bun run test:ftp` checks no-rewrite hash links and safe export paths. Browser validation must also verify the emitted static files, not only the development server. Existing administrator credentials are needed to verify content saves and uploads against the real database.
+
+The About blueprint, asphalt cover and Pertamina logo retain matching bundled original fallbacks if a storage request fails, without changing database records.

@@ -1,3 +1,5 @@
+import asphalt from "@/assets/asphalt.png";
+import pertamina from "@/assets/pertamina.png";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useSiteContent } from "@/lib/content-context";
@@ -38,6 +40,7 @@ export function ProductPage({ lang, slug }: { lang: Lang; slug: ProductSlug }) {
       <section className="relative flex h-72 items-center md:h-96">
         <img
           src={product.hero}
+          onError={(event) => { if (slug === "asphalt" && !event.currentTarget.src.endsWith(asphalt)) event.currentTarget.src = asphalt; }}
           alt={product.tag}
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -140,6 +143,7 @@ export function ProductPage({ lang, slug }: { lang: Lang; slug: ProductSlug }) {
                   <img
                     key={logo}
                     src={logo}
+                    onError={(event) => { if (logo.includes("logo-pertamina/") && !event.currentTarget.src.endsWith(pertamina)) event.currentTarget.src = pertamina; }}
                     alt="Partner logo"
                     className="h-20 w-auto object-contain"
                   />
@@ -158,7 +162,7 @@ export function ProductPage({ lang, slug }: { lang: Lang; slug: ProductSlug }) {
               {product.comingSoon.body.map((p, i) => (
                 <p
                   key={p.slice(0, 24)}
-                  className={i === product.comingSoon!.body.length - 1 ? "font-bold text-foreground" : ""}
+                  className={i === (product.comingSoon?.body.length ?? 0) - 1 ? "font-bold text-foreground" : ""}
                 >
                   {p}
                 </p>

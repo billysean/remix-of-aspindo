@@ -1,3 +1,4 @@
+import blueprint from "@/assets/blueprint.jpg";
 import { useSiteContent } from "@/lib/content-context";
 import type { Lang } from "@/lib/site-content";
 import { FadeIn } from "@/components/site/fade-in";
@@ -12,6 +13,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
       <section className="relative flex h-72 items-center md:h-96">
         <img
           src={images.heroAbout}
+          onError={(event) => { if (!event.currentTarget.src.endsWith(blueprint)) event.currentTarget.src = blueprint; }}
           alt="Infrastructure blueprint"
           className="absolute inset-0 h-full w-full object-cover"
         />
