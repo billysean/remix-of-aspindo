@@ -16,3 +16,4 @@
 - Export the generated SPA shell at the document root and existing routes as physical redirect directories; TanStack hash history guarantees new database-backed pages work without host rewrites.
 
 - Load media using database-authorized signed URLs and renew them before expiry; the existing storage bucket is private and public object URLs do not work.
+- Administrator management uses security-definer RPCs from `supabase/manual/admin-management.sql` (run manually on the external database) plus a session-less sign-up client; no edge function or service key is needed for FTP hosting.
